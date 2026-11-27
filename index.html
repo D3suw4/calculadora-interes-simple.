@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Interés Simple</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101827, #203c63);
+            color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #173b68;
+            margin-top: 0;
+        }
+
+        .description {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 16px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #3978c6;
+            border-color: transparent;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .results {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border-radius: 10px;
+        }
+
+        .results h3 {
+            color: #173b68;
+            margin-top: 0;
+        }
+
+        .result-item {
+            margin: 12px 0;
+        }
+
+        .amount {
+            font-size: 22px;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .formula {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            text-align: center;
+            color: #475569;
+        }
+
+        .error {
+            color: #dc2626;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Interés Simple</h1>
+
+        <p class="description">
+            Calcula los intereses generados por una inversión
+            o préstamo.
+        </p>
+
+        <label for="capital">Capital inicial (COP)</label>
+        <input type="number" id="capital"
+               placeholder="Ej: 1000000" min="0.01" step="any">
+
+        <label for="tasa">Tasa de interés anual (%)</label>
+        <input type="number" id="tasa"
+               placeholder="Ej: 12" min="0" step="any">
+
+        <label for="tiempo">Tiempo (años)</label>
+        <input type="number" id="tiempo"
+               placeholder="Ej: 2" min="0.01" step="any">
+
+        <button onclick="calcularInteres()">
+            Calcular interés
+        </button>
+
+        <p id="error" class="error" role="alert"></p>
+
+        <section class="results" id="resultados" aria-live="polite">
+            <h3>Resultados del cálculo</h3>
+
+            <p class="result-item">
+                Interés generado:
+                <br>
+                <span class="amount" id="interes"></span>
+            </p>
+
+            <p class="result-item">
+                Monto total:
+                <br>
+                <span class="amount" id="total"></span>
+            </p>
+        </section>
+
+        <div class="formula">
+            <strong>Fórmula utilizada:</strong>
+            <p>I = (Capital × Tasa × Tiempo) / 100</p>
+            <p>M = Capital + Interés</p>
+        </div>
+
+        <footer>
+            Proyecto académico | Calculadora de Interés Simple
+        </footer>
+
+    </main>
+
+    <script>
+        function calcularInteres() {
+
+            const capital = Number(
+                document.getElementById("capital").value
+            );
+
+            const tasa = Number(
+                document.getElementById("tasa").value
+            );
+
+            const tiempo = Number(
+                document.getElementById("tiempo").value
+            );
+
+            const error = document.getElementById("error");
+            const resultados = document.getElementById("resultados");
+
+            error.textContent = "";
+            resultados.style.display = "none";
+
+            if (
+                !Number.isFinite(capital) ||
+                !Number.isFinite(tasa) ||
+                !Number.isFinite(tiempo) ||
+                capital <= 0 ||
+                tasa < 0 ||
+                tiempo <= 0
+            ) {
+                error.textContent =
+                    "Por favor, introduce valores válidos. El capital y el tiempo deben ser mayores que cero y la tasa no puede ser negativa.";
+                return;
+            }
+
+            const interes = (capital * tasa * tiempo) / 100;
+            const total = capital + interes;
+
+            const formatoCOP = new Intl.NumberFormat(
+                "es-CO",
+                {
+                    style: "currency",
+                    currency: "COP",
+                    maximumFractionDigits: 2
+                }
+            );
+
+            document.getElementById("interes").textContent =
+                formatoCOP.format(interes);
+
+            document.getElementById("total").textContent =
+                formatoCOP.format(total);
+
+            resultados.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
